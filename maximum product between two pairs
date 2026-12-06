@@ -1,0 +1,27 @@
+
+class Solution {
+    public int maxProductDifference(int[] nums) {
+        int firstmin = Integer.MAX_VALUE;
+        int secondmin = Integer.MAX_VALUE;
+        int firstmax = Integer.MIN_VALUE;
+        int secondmax = Integer.MIN_VALUE;
+        for(int i = 0; i < nums.length; i++) {
+            if(nums[i] > firstmax) {
+                secondmax = firstmax;
+                firstmax = nums[i];
+            } else if(nums[i] > secondmax) {
+                secondmax = nums[i];
+            }
+        }
+        for(int i = 0; i < nums.length; i++) {
+            if(nums[i] < firstmin) {
+                secondmin = firstmin;
+                firstmin = nums[i];
+            } else if(nums[i] < secondmin) {
+                secondmin = nums[i];
+            }
+        }
+
+        return (firstmax * secondmax) - (firstmin * secondmin);
+    }
+}
