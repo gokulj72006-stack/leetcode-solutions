@@ -1,0 +1,26 @@
+class Solution {
+    public int findMiddleIndex(int[] nums) {
+           int left=0;
+        int right=0;
+        int sum=0;
+        for(int i:nums){
+            sum+=i;
+        }
+        for(int i=0;i<nums.length;i++){
+            if(i==0){
+                left=0;
+                right=sum-nums[i];
+            }else if(i==nums.length-1){
+                left=sum-nums[i];
+                right=0;
+            }else{
+                left+=nums[i-1];
+                right=sum-left-nums[i];
+            }
+            if(left==right){
+                return i;
+            }
+        }
+        return -1;
+    }
+}
