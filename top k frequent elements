@@ -1,0 +1,21 @@
+class Solution {
+    public int[] topKFrequent(int[] nums, int k) {
+        HashMap<Integer,Integer>map=new HashMap<>();
+        int[] ans=new int[k];
+        for(int i:nums){
+            map.put(i,map.getOrDefault(i,0)+1);
+        }
+        List<Integer>[] arr=new List[nums.length+1];
+        for(int i=0;i<arr.length;i++){
+            arr[i]=new ArrayList<>();
+        }
+        for(int i:map.keySet()){
+            arr[map.get(i)].add(i);
+        }
+        List<Integer>res=new ArrayList<>();
+        for(int i=arr.length-1;i>=0 && res.size()<k;i--){
+            res.addAll(arr[i]);
+        }
+        return res.stream().mapToInt(Integer::intValue).toArray();
+    }
+}
