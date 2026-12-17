@@ -1,0 +1,31 @@
+class Solution {
+    public boolean exist(char[][] board, String word) {
+        int m=board.length;
+        int n=board[0].length;
+        boolean[][] used=new boolean[m][n];
+        for(int i=0;i<m;i++){
+            for(int j=0;j<n;j++){
+                if(backtrack(board,word,used,0,i,j)){
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+    public boolean backtrack(char[][] board,String word,boolean[][] used,int s,int r,int c){
+        if(s==word.length()){
+            return true;
+        }
+            
+            if(r<0 || c<0 || r>=board.length || c>=board[0].length ||used[r][c] || board[r][c]!=word.charAt(s)){
+                return false;
+            }
+            used[r][c]=true;
+            boolean found=backtrack(board,word,used,s+1,r+1,c)||
+            backtrack(board,word,used,s+1,r,c+1)||
+            backtrack(board,word,used,s+1,r-1,c)||
+            backtrack(board,word,used,s+1,r,c-1);
+            used[r][c]=false;
+            return found;
+    }
+}
