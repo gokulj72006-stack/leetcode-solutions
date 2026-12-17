@@ -1,0 +1,26 @@
+class Solution { 
+    List<List<Integer>> res=new ArrayList<>();
+    public List<List<Integer>> permute(int[] nums) {
+        boolean[] used=new boolean[nums.length];
+        backtrack(used,nums,new ArrayList<>());
+        return res;
+    }
+
+
+    public void backtrack(boolean[] used,int[] nums,List<Integer>t1){
+        if(t1.size()==nums.length){
+            res.add(new ArrayList<>(t1));
+            return;
+        }
+        for(int i=0;i<nums.length;i++){
+            if(used[i]){
+                continue;
+            }
+            used[i]=true;
+            t1.add(nums[i]);
+            backtrack(used,nums,t1);
+            t1.remove(t1.size()-1);
+            used[i]=false;
+        }
+}
+}
