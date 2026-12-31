@@ -1,0 +1,12 @@
+class Solution {
+    public int findFinalValue(int[] nums, int original) {
+        Map<Integer,Integer>map=new HashMap<>();
+        for(int i:nums){
+            map.put(i,map.getOrDefault(i,0)+1);
+        }
+       while(map.containsKey(original)){
+        original=original*2;
+       } 
+       return original;
+        }
+}
